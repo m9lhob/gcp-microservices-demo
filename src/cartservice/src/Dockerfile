@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# Define a default value so it's not empty if the builder fails to provide it
+# grpc.tools selects protoc by the builder's arch; its native linux_arm64 protoc
+# segfaults in some VMs (e.g. Orbstack), so force an amd64 builder. BuildKit would
+# otherwise auto-detect the host arch.
 ARG BUILDPLATFORM=linux/amd64
 ARG TARGETPLATFORM=linux/amd64
 ARG TARGETARCH=amd64
